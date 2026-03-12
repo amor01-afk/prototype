@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My Prototype Webpage</title>
+    <style>
+        /* General page styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        /* Header */
+        header {
+            background: #4CAF50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* Navigation */
+        nav {
+            background: #333;
+            padding: 10px;
+        }
+
+        nav a {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        /* Main content */
+        main {
+            padding: 40px;
+        }
+
+        /* Rhythm game container */
+        #game {
+            position: relative;
+            width: 200px;
+            height: 300px;
+            background: #222;
+            margin-bottom: 10px;
+        }
+
+        #note {
+            width: 40px;
+            height: 40px;
+            background: red;
+            position: absolute;
+            left: 80px;
+        }
+
+        #line {
+            width: 200px;
+            height: 5px;
+            background: white;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>My Website Idea</h1>
+    <p>A simple prototype webpage</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+</nav>
+
+<main>
+    <h2>Welcome</h2>
+    <p>This is my prototype website.</p>
+
+    <h2>Play My Rhythm Game</h2>
+    <div id="game">
+        <div id="note"></div>
+    </div>
+    <p>Press the RIGHT ARROW when the note reaches the line!</p>
+    <div id="line"></div>
+
+    <script>
+        let note = document.getElementById("note");
+        let position = 0;
+
+        function spawnNote() {
+            position = 0;
+            note.style.top = "0px";
+
+            let fall = setInterval(function() {
+                position += 5;
+                note.style.top = position + "px";
+
+                if (position > 300) {
+                    clearInterval(fall);
+                    spawnNote();
+                }
+            }, 30);
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "ArrowRight" && position > 250 && position < 300) {
+                alert("Hit!");
+            }
+        });
+
+        spawnNote();
+    </script>
+</main>
+
+</body>
+</html>
